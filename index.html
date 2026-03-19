@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLedger | Farm Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AgriLedger</h1>
+        <p>Financial transparency for sustainable farming growth.</p>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Expenses</h3>
+            <p id="total-val">$0.00</p>
+        </div>
+        <div class="stat-card" style="border-color: var(--secondary);">
+            <h3>Last Entry</h3>
+            <p id="last-date" style="font-size: 1.2rem;">No Data</p>
+        </div>
+        <div class="stat-card">
+            <h3>Items Logged</h3>
+            <p id="count-val">0</p>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <section class="card">
+            <h2 style="margin-top: 0;">Log Expense</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="desc" placeholder="e.g., Nitrogen Fertilizer" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="Seeds">Seeds</option>
+                        <option value="Fertilizer">Fertilizer/Pesticides</option>
+                        <option value="Labor">Labor</option>
+                        <option value="Equipment">Equipment</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="amount" step="0.01" placeholder="0.00" required>
+                </div>
+                <button type="submit">Add to Ledger</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2 style="margin-top: 0;">Expense History</h2>
+            <div class="table-container">
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        </tbody>
+                </table>
+            </div>
+            <button onclick="exportCSV()" style="margin-top: 20px; background: #546e7a;">Export to CSV (For Banks)</button>
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
